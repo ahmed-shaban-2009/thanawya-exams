@@ -130,8 +130,9 @@ export const papers = [
   "name": "اللغة الإنجليزية (لغة أولى)",
   "pages": "12",
   "size": "1 ميجا",
-  "hasSolution": true,
-  "href": "https://drive.google.com/file/d/1zba5Tv_l-KW7IP_aqBaVpfqcdlsFbMzO/view"
+  "hasSolution": false,
+  "href": "https://drive.google.com/file/d/1zba5Tv_l-KW7IP_aqBaVpfqcdlsFbMzO/view",
+  "note": "امتحان من سلسلة تجارية (أسباير)، مش ورقة وزارة، ومفيش مفتاح إجابة رسمي في الملف."
  },
  {
   "subject": "english",
@@ -139,8 +140,9 @@ export const papers = [
   "name": "اللغة الإنجليزية (لغة أولى)",
   "pages": "5",
   "size": "0.5 ميجا",
-  "hasSolution": true,
-  "href": "https://drive.google.com/file/d/1u_C0Dli1cSTzuEjYCu2ohquzJKHa179y/view"
+  "hasSolution": false,
+  "href": "https://drive.google.com/file/d/1u_C0Dli1cSTzuEjYCu2ohquzJKHa179y/view",
+  "note": "امتحان من سلسلة تجارية (أسباير)، مش ورقة وزارة، ومفيش مفتاح إجابة رسمي في الملف."
  },
  {
   "subject": "english",
@@ -148,8 +150,9 @@ export const papers = [
   "name": "اللغة الإنجليزية (لغة أولى)",
   "pages": "11",
   "size": "2.2 ميجا",
-  "hasSolution": true,
-  "href": "https://drive.google.com/file/d/1SuzZlvezruGH9Y8Oy1gGUvWhiSkll225/view"
+  "hasSolution": false,
+  "href": "https://drive.google.com/file/d/1SuzZlvezruGH9Y8Oy1gGUvWhiSkll225/view",
+  "note": "امتحان من سلسلة تجارية (أسباير)، مش ورقة وزارة، ومفيش مفتاح إجابة رسمي في الملف."
  },
  {
   "subject": "arabic",
