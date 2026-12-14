@@ -1,4 +1,7 @@
 import { papers, quizzes, figs } from './data.js';
+import { exams, scoredCount } from './exam.js';
+
+const allQuizzes = [...quizzes];
 
 const subjects = [
     { value: 'all', label: 'كل المواد' },
@@ -24,7 +27,8 @@ const sections = [
     { key: 'physics', title: 'الفيزياء', subject: 'physics' },
 ];
 
-const state = { subject: 'all', year: 'all', quiz: null, i: 0, picked: null, score: 0, done: false };
+const state = { subject: 'all', year: 'all', quiz: null, i: 0, picked: null, score: 0, done: false,
+    exam: null, ei: 0, picks: {}, examDone: false };
 let installPrompt = null;
 const app = document.getElementById('app');
 
@@ -67,6 +71,17 @@ function renderList() {
             <div class="chips">${chips(subjects, 'subject')}</div>
             <div class="chips">${chips(years, 'year')}</div>
         </section>
+        <section class="grp">
+            <h2>امتحان زي الوزارة</h2>
+            <p class="intro" style="margin:0 0 10px">الورقة كاملة بترتيبها. حُلّ كل سؤال على الورق الأول، وبعدين اختار إجابتك على طول، وفي آخر الامتحان هتلاقي درجتك والأسئلة اللي وقعت فيها.</p>
+            <div class="exm-grid">${exams.map((e) => `
+                <article class="exm-card own">
+                    <p class="exm-year">امتحان كامل · ${e.items.length} سؤال</p>
+                    <h3 class="exm-name">${esc(e.title)}</h3>
+                    <p class="exm-meta">${esc(e.note)}</p>
+                    <div class="exm-actions"><button class="btn compact" data-exam="${esc(e.id)}">ابدأ الامتحان</button></div>
+                </article>`).join('')}</div>
+        </section>
         ${sections.map((s) => {
             const items = shown.filter((p) => p.subject === s.subject && p.track === s.track);
             if (!items.length) return '';
@@ -80,7 +95,7 @@ function renderList() {
 }
 
 function renderQuiz() {
-    const quiz = quizzes.find((q) => q.id === state.quiz);
+    const quiz = allQuizzes.find((q) => q.id === state.quiz);
     const total = quiz.questions.length;
     if (state.done) {
         app.innerHTML = `<div class="wrap">
@@ -135,11 +150,95 @@ function renderQuiz() {
     window.scrollTo(0, 0);
 }
 
+function startExam(id) {
+    state.exam = id; state.ei = 0; state.picks = {}; state.examDone = false;
+    renderExam();
+}
+
+function examStats(exam) {
+    const scored = exam.items.filter((i) => i.kind !== 'essay');
+    const right = scored.filter((i) => state.picks[i.n] === i.answer).length;
+    return { scored, right, total: scored.length };
+}
+
+function renderExam() {
+    const exam = exams.find((e) => e.id === state.exam);
+    const total = exam.items.length;
+    if (state.examDone) {
+        const { scored, right } = examStats(exam);
+        const wrong = scored.filter((i) => state.picks[i.n] !== i.answer);
+        const essayNs = exam.items.filter((i) => i.kind === 'essay').map((i) => i.n);
+        app.innerHTML = `<div class="wrap">
+            ${header('نتيجة ' + exam.title, `جبت ${right} من ${scored.length}`,
+                right === scored.length ? 'كل الإجابات صح، ما شاء الله.' : 'الأجزاء اللي وقعت فيها تحت، خدها لمدرسك وراجعها.')}
+            <section class="grp"><h2>الأجزاء اللي وقعت فيها</h2>
+                ${wrong.length ? `<div class="wrong-list">${wrong.map((i) => `
+                    <div class="wrong-item">
+                        <p class="wrong-n">سؤال ${i.n}</p>
+                        <p class="wrong-q">${esc(String(i.text).slice(0, 110))}${String(i.text).length > 110 ? '…' : ''}</p>
+                        <p class="wrong-a">الصح: ${['أ', 'ب', 'ج', 'د'][i.answer]} — ${esc(i.options[i.answer])}</p>
+                    </div>`).join('')}</div>`
+                : '<div class="callout"><h3>مفيش ولا غلطة</h3><p>كل الأسئلة الاختيارية صح.</p></div>'}
+                ${essayNs.length ? `<div class="callout" style="margin-top:12px"><h3>أسئلة مقالية</h3><p>الأسئلة ${essayNs.join(' و')} مقالية ومش داخلة في الدرجة، راجعها مع مدرسك.</p></div>` : ''}
+                <div class="qz-actions" style="margin-top:14px">
+                    <button class="btn" id="exam-again">أعد الامتحان</button>
+                    <button class="btn secondary" id="exam-back">رجوع للامتحانات</button>
+                </div>
+            </section></div>`;
+        document.getElementById('exam-again').onclick = () => startExam(exam.id);
+        document.getElementById('exam-back').onclick = () => { state.exam = null; state.examDone = false; renderList(); };
+        window.scrollTo(0, 0);
+        return;
+    }
+    const item = exam.items[state.ei];
+    const { right } = examStats(exam);
+    const picked = state.picks[item.n];
+    const isEssay = item.kind === 'essay';
+    app.innerHTML = `<div class="wrap">
+        ${header(exam.title, `سؤال ${state.ei + 1} من ${total} · ${right} صح`, exam.note)}
+        <section class="grp"><h2>السؤال ${item.n}</h2>
+            <div class="qz-card">
+                <p class="qz-q">${esc(item.text)}</p>
+                ${item.img ? `<img class="qz-fig" src="${item.img}" alt="" />` : ''}
+                ${isEssay
+                    ? `<div class="callout"><h3>سؤال مقالي</h3><p>اكتب الحل على الورق. السؤال ده مش داخل في الدرجة.</p></div>`
+                    : `<div class="qz-opts">${item.options.map((opt, idx) => {
+                        const st = picked === undefined ? '' : idx === item.answer ? ' is-right' : idx === picked ? ' is-wrong' : ' is-dim';
+                        return `<button class="qz-opt${st}" data-eopt="${idx}" ${picked !== undefined ? 'disabled' : ''}>
+                            <span class="qz-letter">${['أ', 'ب', 'ج', 'د'][idx]}</span><span>${esc(opt)}</span></button>`;
+                    }).join('')}</div>`}
+                ${!isEssay && picked !== undefined ? `<div class="qz-feedback ${picked === item.answer ? 'ok' : 'no'}">
+                    <p class="qz-verdict">${picked === item.answer ? 'صح' : `غلط، الصح: ${esc(item.options[item.answer])}`}</p>
+                    <p class="qz-why">${esc(item.why)}</p></div>` : ''}
+                <div class="qz-actions">
+                    ${isEssay || picked !== undefined ? `<button class="btn" id="exam-next">${state.ei + 1 >= total ? 'شوف النتيجة' : 'السؤال اللي بعده'}</button>` : ''}
+                    <button class="btn secondary" id="exam-exit">خروج</button>
+                </div>
+            </div>
+        </section></div>`;
+    app.querySelectorAll('[data-eopt]').forEach((b) => {
+        b.onclick = () => {
+            if (state.picks[item.n] !== undefined) return;
+            state.picks[item.n] = Number(b.dataset.eopt);
+            renderExam();
+        };
+    });
+    const nx = document.getElementById('exam-next');
+    if (nx) nx.onclick = () => {
+        if (state.ei + 1 >= total) { state.examDone = true; } else { state.ei += 1; }
+        renderExam();
+    };
+    document.getElementById('exam-exit').onclick = () => { state.exam = null; state.examDone = false; renderList(); };
+    window.scrollTo(0, 0);
+}
+
 function exitQuiz() { state.quiz = null; state.done = false; state.i = 0; state.picked = null; state.score = 0; renderList(); }
 
 app.addEventListener('click', (e) => {
     const f = e.target.closest('[data-filter]');
     if (f) { state[f.dataset.filter] = f.dataset.value; renderList(); return; }
+    const eb = e.target.closest('[data-exam]');
+    if (eb) { startExam(eb.dataset.exam); return; }
     const qb = e.target.closest('[data-quiz]');
     if (qb) { state.quiz = qb.dataset.quiz; state.i = 0; state.picked = null; state.score = 0; state.done = false; renderQuiz(); }
 });
