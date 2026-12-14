@@ -1,5 +1,5 @@
-const VERSION = 'thanawya-v1';
-const SHELL = ['./', 'index.html', 'app.js', 'data.js', 'style.css', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const VERSION = 'thanawya-v3';
+const SHELL = ['./', 'index.html', 'app.js', 'data.js', 'exam.js', 'examfigs.js', 'style.css', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (e) => {
     e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
