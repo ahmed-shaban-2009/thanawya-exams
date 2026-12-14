@@ -1,0 +1,18 @@
+{
+  "name": "امتحانات الثانوية العامة",
+  "short_name": "الثانوية",
+  "description": "أوراق الثانوية العامة السابقة لكل مادة، مع الإجابات الرسمية وتدريب تفاعلي.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4efec",
+  "theme_color": "#2f7d78",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
