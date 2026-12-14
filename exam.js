@@ -51,3 +51,38 @@ export const exams = [
 ];
 
 export const scoredCount = (exam) => exam.items.filter((i) => i.kind !== 'essay').length;
+
+const phy = quizzes.find((q) => q.id === 'phy-2026');
+const phyByN = Object.fromEntries(phy.questions.map((q) => [q.n, q]));
+const LETTER = ['أ', 'ب', 'ج', 'د'];
+const phyPic = { 17: 3, 20: 3, 27: 3, 38: 3, 41: 1, 43: 0 };
+const phyNoKey = {
+    24: 'الاختيارات في السؤال ده رسومات، ومفتاح الوزارة سايب له شرطة من غير إجابة، فمش داخل في الدرجة. حلّه على الورق.',
+    32: 'سؤال مقالي بجزأين (أ) و(ب)، اكتب الحل على الورق، ومش داخل في الدرجة.',
+};
+const phyItems = [];
+for (let n = 1; n <= 46; n += 1) {
+    if (phyNoKey[n]) {
+        phyItems.push({ n, kind: 'essay', text: phyNoKey[n], img: examFigs['phy' + n] });
+    } else if (phyPic[n] !== undefined) {
+        phyItems.push({
+            n,
+            text: 'السؤال زي ما هو في ورقة الوزارة (صورة من الورقة، والاختيارات رسومات).',
+            img: examFigs['phy' + n],
+            options: LETTER.slice(),
+            answer: phyPic[n],
+            why: 'الإجابة (' + LETTER[phyPic[n]] + ') حسب مفتاح الوزارة للفيزياء ٢٠٢٦.',
+        });
+    } else if (phyByN[n]) {
+        const q = phyByN[n];
+        phyItems.push(q.img ? { ...q, img: figs[q.img] } : q);
+    }
+}
+exams.push({
+    id: 'phy-2026-exam',
+    title: 'الفيزياء ٢٠٢٦ — الامتحان الكامل',
+    subject: 'physics',
+    year: '2026',
+    note: 'ورقة الوزارة كاملة بترتيبها: ٤٦ سؤالًا. حُلّ على الورق ثم اختار الإجابة، وفي الآخر درجة ومكان الغلط. السؤالان ٢٤ و٣٢ مش داخلين في الدرجة.',
+    items: phyItems,
+});
