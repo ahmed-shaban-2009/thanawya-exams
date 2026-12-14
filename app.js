@@ -202,7 +202,8 @@ function renderExam() {
                 <p class="qz-q">${esc(item.text)}</p>
                 ${item.img ? `<img class="qz-fig" src="${item.img}" alt="" />` : ''}
                 ${isEssay
-                    ? `<div class="callout"><h3>سؤال مقالي</h3><p>اكتب الحل على الورق. السؤال ده مش داخل في الدرجة.</p></div>`
+                    ? `<div class="callout"><h3>سؤال مقالي</h3><p>اكتب الحل على الورق. السؤال ده مش داخل في الدرجة.</p></div>
+                    ${item.model ? `<details class="qz-model"><summary>الإجابة النموذجية من ورقة الوزارة</summary><p>${esc(item.model)}</p></details>` : ''}`
                     : `<div class="qz-opts">${item.options.map((opt, idx) => {
                         const st = picked === undefined ? '' : idx === item.answer ? ' is-right' : idx === picked ? ' is-wrong' : ' is-dim';
                         return `<button class="qz-opt${st}" data-eopt="${idx}" ${picked !== undefined ? 'disabled' : ''}>
