@@ -223,3 +223,14 @@ body {
     background: #fff;
     border: 1px solid #e6e8ef;
 }
+
+.exm-card.own {
+    border-color: var(--ds-teal);
+    background: #f7fbfa;
+}
+
+.wrong-list { display: flex; flex-direction: column; gap: 10px; }
+.wrong-item { border: 1px solid #e6b9b0; border-radius: 12px; padding: 12px 14px; background: #fdf6f4; }
+.wrong-n { margin: 0 0 4px; font-size: 13px; font-weight: 700; color: #b4432f; }
+.wrong-q { margin: 0 0 6px; font-size: 14px; line-height: 1.7; color: var(--ds-ink); }
+.wrong-a { margin: 0; font-size: 14px; line-height: 1.7; color: var(--ds-ink-2); }
