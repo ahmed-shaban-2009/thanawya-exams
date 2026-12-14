@@ -40,7 +40,8 @@ function header(title, fact, intro) {
 }
 
 function card(paper) {
-    const answer = paper.officialOnly ? 'أسئلة رسمية، من غير حل'
+    const answer = paper.note ? paper.note
+        : paper.officialOnly ? 'أسئلة رسمية، من غير حل'
         : paper.answerHref ? 'مع الحل في ملف منفصل' : 'الامتحان والحل في نفس الملف';
     const quiz = quizFor(paper.subject, paper.year);
     return `<article class="exm-card">
