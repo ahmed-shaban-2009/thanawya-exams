@@ -1,4 +1,4 @@
-const VERSION = 'thanawya-v8';
+const VERSION = 'thanawya-v9';
 const SHELL = ['./', 'index.html', 'app.js', 'data.js', 'exam.js', 'chem2025.js', 'chem2024.js', 'examfigs.js', 'style.css', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (e) => {

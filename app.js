@@ -44,13 +44,15 @@ function card(paper) {
         : paper.officialOnly ? 'أسئلة رسمية، من غير حل'
         : paper.answerHref ? 'مع الحل في ملف منفصل' : 'الامتحان والحل في نفس الملف';
     const quiz = quizFor(paper.subject, paper.year);
+    const pe = paper.pagesExam ? exams.find((e) => e.id === paper.pagesExam) : null;
     return `<article class="exm-card">
         <p class="exm-year">${esc(paper.year)}</p>
         <h3 class="exm-name">${esc(paper.name)}</h3>
         <p class="exm-meta">${esc(paper.pages)} صفحة، ${esc(paper.size)}</p>
         <p class="exm-answer">${answer}</p>
         <div class="exm-actions">
-            <a class="btn compact" href="${esc(paper.href)}" target="_blank" rel="noopener">افتح الورقة</a>
+            ${pe ? `<button class="btn compact" data-exam="${esc(pe.id)}">شوفها صفحة صفحة</button>` : ''}
+            <a class="btn compact${pe ? ' secondary' : ''}" href="${esc(paper.href)}" target="_blank" rel="noopener">${pe ? 'الملف الأصلي' : 'افتح الورقة'}</a>
             ${paper.answerHref ? `<a class="btn compact secondary" href="${esc(paper.answerHref)}" target="_blank" rel="noopener">نموذج الإجابة</a>` : ''}
             ${quiz ? `<button class="btn compact secondary" data-quiz="${esc(quiz.id)}">تدرّب سؤال بسؤال</button>` : ''}
         </div>
@@ -63,8 +65,8 @@ function renderList() {
     const chips = (opts, key) => opts.map((o) =>
         `<button class="chip" aria-pressed="${state[key] === o.value}" data-filter="${key}" data-value="${o.value}">${o.label}</button>`).join('');
     app.innerHTML = `<div class="wrap">
-        ${header('امتحانات الثانوية العامة لكل السنين', `${papers.length} ورقة من 2023 لـ 2026`,
-            'امتحانات الثانوية العامة، مرتبة بالمادة والسنة. دوس على أي ورقة تفتح في المتصفح على طول، من غير تحميل ولا تسجيل.')}
+        ${header('امتحانات الثانوية العامة لكل السنين', `${papers.length} ورقة في المكتبة · ${exams.length} ورقة تفتح جوه التطبيق، من 2023 لـ 2026`,
+            'امتحانات الثانوية العامة، مرتبة بالمادة والسنة. الورق اللي تفتح جوه التطبيق بتتقلّب صفحة صفحة من غير تحميل، والباقي بيفتح ملفه في المتصفح على طول.')}
         <section class="grp">
             <h2>طريقة الاستخدام</h2>
             <div class="callout"><h3>قبل ما تبدأ</h3><p>اختار المادة والسنة، افتح ورقة الأسئلة، حلها بقلمك في وقت الامتحان، وبعدين افتح الحل وقارن. الورقة اللي مكتوب عليها «أسئلة رسمية» هي نسخة الوزارة بالأسئلة بس.</p></div>
@@ -88,7 +90,7 @@ function renderList() {
             if (!items.length) return '';
             return `<section class="grp"><h2>${s.title}</h2><div class="exm-grid">${items.map(card).join('')}</div></section>`;
         }).join('')}
-        <p class="closing">اتأكدت من كل رابط يوم 9 ديسمبر 2026. لسه بجمع رياضة 2022 وإنجليزي 2022 وإنجليزي 2023 (مفيش نسخة نضيفة منهم لحد دلوقتي)، وكل حاجة بتنزل على نفس اللينك.</p>
+        <p class="closing">اتأكدت من كل ورقة وصفحة يوم 15 ديسمبر 2026. لسه بجمع رياضة 2022 وإنجليزي 2022 وإنجليزي 2023 (مفيش نسخة نضيفة منهم لحد دلوقتي)، وكل حاجة بتنزل على نفس اللينك.</p>
     </div>`;
     document.getElementById('install-box').hidden = !installPrompt;
     const ib = document.getElementById('install-btn');

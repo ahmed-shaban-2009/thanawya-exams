@@ -53,6 +53,7 @@ export const papers = [
   "size": "38 ميجا",
   "hasSolution": false,
   "officialOnly": true,
+  "pagesExam": "math-2023-alg-pages",
   "href": "https://bablsheet.blob.core.windows.net/examq2023/42.pdf"
  },
  {
@@ -64,6 +65,7 @@ export const papers = [
   "size": "21 ميجا",
   "hasSolution": false,
   "officialOnly": true,
+  "pagesExam": "math-2023-calc-pages",
   "href": "https://bablsheet.blob.core.windows.net/examq2023/32.pdf"
  },
  {
@@ -119,6 +121,7 @@ export const papers = [
   "size": "28 ميجا",
   "hasSolution": false,
   "officialOnly": true,
+  "pagesExam": "math-2023-stat-pages",
   "href": "https://bablsheet.blob.core.windows.net/examq2023/23.pdf"
  },
  {
@@ -130,6 +133,7 @@ export const papers = [
   "size": "39 ميجا",
   "hasSolution": false,
   "officialOnly": true,
+  "pagesExam": "math-2023-dyn-pages",
   "href": "https://bablsheet.blob.core.windows.net/examq2023/36.pdf"
  },
  {
@@ -180,6 +184,7 @@ export const papers = [
   "size": "1.4 ميجا",
   "hasSolution": false,
   "officialOnly": true,
+  "pagesExam": "ar-2025-pages",
   "href": "https://drive.google.com/file/d/1t7s9tzncpLnuaZ3YiqQJPOF43XIlevxD/view"
  },
  {
@@ -190,6 +195,7 @@ export const papers = [
   "size": "9.2 ميجا",
   "hasSolution": false,
   "officialOnly": true,
+  "pagesExam": "ar-2024-pages",
   "href": "https://drive.google.com/file/d/1KRUb5tQvAccw6yEPy2qAec2LeykS3AlY/view"
  },
  {
@@ -200,6 +206,7 @@ export const papers = [
   "size": "3.4 ميجا",
   "hasSolution": false,
   "officialOnly": true,
+  "pagesExam": "ar-2023-pages",
   "href": "https://drive.google.com/file/d/15Lx1jdQaZb6NSQZJ1AtW_qTDp_f6LM4w/view"
  },
  {
