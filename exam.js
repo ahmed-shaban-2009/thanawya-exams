@@ -54,6 +54,7 @@ export const exams = [
 
 export const scoredCount = (exam) => exam.items.filter((i) => i.kind !== 'essay').length;
 
+
 const phy = quizzes.find((q) => q.id === 'phy-2026');
 const phyByN = Object.fromEntries(phy.questions.map((q) => [q.n, q]));
 const LETTER = ['أ', 'ب', 'ج', 'د'];
@@ -104,4 +105,68 @@ exams.push({
     year: '2024',
     note: 'ورقة الوزارة كاملة بترتيبها: ٤٤ سؤالًا. حُلّ على الورق ثم اختار الإجابة، وفي الآخر درجة ومكان الغلط. السؤالان ٢ و٣٩ مقاليان (مخططات) ومش داخلين في الدرجة.',
     items: chem2024,
+});
+
+exams.push({
+    id: 'math-2023-alg-pages',
+    kind: 'pages',
+    title: 'الجبر والهندسة الفراغية ٢٠٢٣ — ورقة الوزارة',
+    subject: 'math',
+    year: '2023',
+    note: 'ورقة وزارة ٢٠٢٣ بالأسئلة بس، من غير مفتاح إجابة رسمي. حلّها على الورق في وقت الامتحان، وبعدين راجعها مع مدرسك. مفيش درجة هنا.',
+    pages: Array.from({ length: 21 }, (_, i) => `papers/math2023alg/p-${String(i + 1).padStart(2, '0')}.jpg`),
+});
+exams.push({
+    id: 'math-2023-calc-pages',
+    kind: 'pages',
+    title: 'التفاضل والتكامل ٢٠٢٣ — ورقة الوزارة',
+    subject: 'math',
+    year: '2023',
+    note: 'ورقة وزارة ٢٠٢٣ بالأسئلة بس، من غير مفتاح إجابة رسمي. حلّها على الورق في وقت الامتحان، وبعدين راجعها مع مدرسك. مفيش درجة هنا.',
+    pages: Array.from({ length: 21 }, (_, i) => `papers/math2023calc/p-${String(i + 1).padStart(2, '0')}.jpg`),
+});
+exams.push({
+    id: 'math-2023-stat-pages',
+    kind: 'pages',
+    title: 'الاستاتيكا ٢٠٢٣ — ورقة الوزارة',
+    subject: 'math',
+    year: '2023',
+    note: 'ورقة وزارة ٢٠٢٣ بالأسئلة بس، من غير مفتاح إجابة رسمي. حلّها على الورق في وقت الامتحان، وبعدين راجعها مع مدرسك. مفيش درجة هنا.',
+    pages: Array.from({ length: 21 }, (_, i) => `papers/math2023stat/p-${String(i + 1).padStart(2, '0')}.jpg`),
+});
+exams.push({
+    id: 'math-2023-dyn-pages',
+    kind: 'pages',
+    title: 'الديناميكا ٢٠٢٣ — ورقة الوزارة',
+    subject: 'math',
+    year: '2023',
+    note: 'ورقة وزارة ٢٠٢٣ بالأسئلة بس، من غير مفتاح إجابة رسمي. حلّها على الورق في وقت الامتحان، وبعدين راجعها مع مدرسك. مفيش درجة هنا.',
+    pages: Array.from({ length: 21 }, (_, i) => `papers/math2023dyn/p-${String(i + 1).padStart(2, '0')}.jpg`),
+});
+exams.push({
+    id: 'ar-2023-pages',
+    kind: 'pages',
+    title: 'اللغة العربية ٢٠٢٣ — ورقة الوزارة',
+    subject: 'arabic',
+    year: '2023',
+    note: 'ورقة وزارة بالأسئلة بس، من غير مفتاح إجابة رسمي. حلّها على الورق في وقت الامتحان، وبعدين راجعها مع مدرسك. مفيش درجة هنا.',
+    pages: Array.from({ length: 24 }, (_, i) => `papers/ar2023/p-${String(i + 1).padStart(2, '0')}.jpg`),
+});
+exams.push({
+    id: 'ar-2024-pages',
+    kind: 'pages',
+    title: 'اللغة العربية ٢٠٢٤ — ورقة الوزارة',
+    subject: 'arabic',
+    year: '2024',
+    note: 'ورقة وزارة بالأسئلة بس، من غير مفتاح إجابة رسمي. حلّها على الورق في وقت الامتحان، وبعدين راجعها مع مدرسك. مفيش درجة هنا.',
+    pages: Array.from({ length: 37 }, (_, i) => `papers/ar2024/p-${String(i + 1).padStart(2, '0')}.jpg`),
+});
+exams.push({
+    id: 'ar-2025-pages',
+    kind: 'pages',
+    title: 'اللغة العربية ٢٠٢٥ — ورقة الوزارة',
+    subject: 'arabic',
+    year: '2025',
+    note: 'ورقة وزارة بالأسئلة بس، من غير مفتاح إجابة رسمي. حلّها على الورق في وقت الامتحان، وبعدين راجعها مع مدرسك. مفيش درجة هنا.',
+    pages: Array.from({ length: 25 }, (_, i) => `papers/ar2025/p-${String(i + 1).padStart(2, '0')}.jpg`),
 });

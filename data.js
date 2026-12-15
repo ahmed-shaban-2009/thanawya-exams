@@ -7,6 +7,7 @@ export const papers = [
   "pages": "24",
   "size": "3.2 ميجا",
   "hasSolution": true,
+  "note": "امتحان من إعداد مدرسين أو سلسلة تجارية، مش ورقة وزارة، والحل اللي فيه من إعدادهم مش مفتاح الوزارة.",
   "href": "https://drive.google.com/file/d/1S1TauI5d8THbZs-5JVPtJDaHg55Es7l7/view"
  },
  {
@@ -17,6 +18,7 @@ export const papers = [
   "pages": "10",
   "size": "2.2 ميجا",
   "hasSolution": true,
+  "note": "امتحان من إعداد مدرسين أو سلسلة تجارية، مش ورقة وزارة، والحل اللي فيه من إعدادهم مش مفتاح الوزارة.",
   "href": "https://drive.google.com/file/d/1YncfWt5yX5WyEK2MHqOXyUYMfO97EwXO/view"
  },
  {
@@ -27,6 +29,7 @@ export const papers = [
   "pages": "14",
   "size": "3 ميجا",
   "hasSolution": true,
+  "note": "امتحان من إعداد مدرسين أو سلسلة تجارية، مش ورقة وزارة، والحل اللي فيه من إعدادهم مش مفتاح الوزارة.",
   "href": "https://drive.google.com/file/d/1hy8v2sdy9zB_J8Wd-zvP9rb80mG6rDx0/view"
  },
  {
@@ -37,6 +40,7 @@ export const papers = [
   "pages": "3",
   "size": "2 ميجا",
   "hasSolution": true,
+  "note": "امتحان من إعداد مدرسين أو سلسلة تجارية، مش ورقة وزارة، والحل اللي فيه من إعدادهم مش مفتاح الوزارة.",
   "href": "https://drive.google.com/file/d/1b0WD918zO5qTOc2eusRXuy-KpwOwgjyt/view",
   "answerHref": "https://drive.google.com/file/d/1QhU9D5aNzlWOK49xoBKgT87f_UcnPord/view"
  },
@@ -70,6 +74,7 @@ export const papers = [
   "pages": "32",
   "size": "4.8 ميجا",
   "hasSolution": true,
+  "note": "امتحان من إعداد مدرسين أو سلسلة تجارية، مش ورقة وزارة، والحل اللي فيه من إعدادهم مش مفتاح الوزارة.",
   "href": "https://drive.google.com/file/d/1PhJxoq1XHLMjVrxQzu0EfkWqCYSOpahy/view"
  },
  {
@@ -80,6 +85,7 @@ export const papers = [
   "pages": "11",
   "size": "3.2 ميجا",
   "hasSolution": true,
+  "note": "امتحان من إعداد مدرسين أو سلسلة تجارية، مش ورقة وزارة، والحل اللي فيه من إعدادهم مش مفتاح الوزارة.",
   "href": "https://drive.google.com/file/d/1GOoPR3En697JCY9t5jZc0RQB5OSV9ALl/view"
  },
  {
@@ -90,6 +96,7 @@ export const papers = [
   "pages": "11",
   "size": "1.7 ميجا",
   "hasSolution": true,
+  "note": "امتحان من إعداد مدرسين أو سلسلة تجارية، مش ورقة وزارة، والحل اللي فيه من إعدادهم مش مفتاح الوزارة.",
   "href": "https://drive.google.com/file/d/1o03i1BeEZ4-aq-L2f2MIl9HLH4pgtpQc/view"
  },
  {
@@ -100,6 +107,7 @@ export const papers = [
   "pages": "8",
   "size": "1.7 ميجا",
   "hasSolution": true,
+  "note": "امتحان من إعداد مدرسين أو سلسلة تجارية، مش ورقة وزارة، والحل اللي فيه من إعدادهم مش مفتاح الوزارة.",
   "href": "https://drive.google.com/file/d/14N66ZoGotmaTSPotEb99HpPKMDJYNwhA/view"
  },
  {
@@ -160,7 +168,8 @@ export const papers = [
   "name": "اللغة العربية",
   "pages": "22",
   "size": "3.3 ميجا",
-  "hasSolution": true,
+  "hasSolution": false,
+  "note": "نسخة من سلسلة تجارية (الأوائل) مش ورقة وزارة، والحل اللي فيها من السلسلة مش مفتاح الوزارة.",
   "href": "https://drive.google.com/file/d/1iS3q23Gh_K6DPCCqTuIfqG7VM_S0D8fA/view"
  },
  {

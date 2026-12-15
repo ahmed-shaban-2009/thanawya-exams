@@ -77,10 +77,10 @@ function renderList() {
             <p class="intro" style="margin:0 0 10px">الورقة كاملة بترتيبها. حُلّ كل سؤال على الورق الأول، وبعدين اختار إجابتك على طول، وفي آخر الامتحان هتلاقي درجتك والأسئلة اللي وقعت فيها.</p>
             <div class="exm-grid">${exams.map((e) => `
                 <article class="exm-card own">
-                    <p class="exm-year">امتحان كامل · ${e.items.length} سؤال</p>
+                    <p class="exm-year">${e.kind === 'pages' ? `ورقة كاملة · ${e.pages.length} صفحة` : `امتحان كامل · ${e.items.length} سؤال`}</p>
                     <h3 class="exm-name">${esc(e.title)}</h3>
                     <p class="exm-meta">${esc(e.note)}</p>
-                    <div class="exm-actions"><button class="btn compact" data-exam="${esc(e.id)}">ابدأ الامتحان</button></div>
+                    <div class="exm-actions"><button class="btn compact" data-exam="${esc(e.id)}">${e.kind === 'pages' ? 'افتح الورقة صفحة صفحة' : 'ابدأ الامتحان'}</button></div>
                 </article>`).join('')}</div>
         </section>
         ${sections.map((s) => {
@@ -162,8 +162,43 @@ function examStats(exam) {
     return { scored, right, total: scored.length };
 }
 
+function renderPages(exam) {
+    const total = exam.pages.length;
+    if (state.examDone) {
+        app.innerHTML = `<div class="wrap">
+            ${header('خلصت ' + exam.title, `${total} صفحة`, exam.note)}
+            <section class="grp"><div class="callout"><h3>مفيش تصحيح تلقائي</h3>
+            <p>الورقة دي بالأسئلة بس، ومن غير مفتاح إجابة رسمي، فمفيش درجة هنا. حلّها على الورق وراجعها مع مدرسك.</p></div>
+            <div class="qz-actions" style="margin-top:14px">
+                <button class="btn" id="exam-again">ابدأ من الأول</button>
+                <button class="btn secondary" id="exam-back">رجوع للامتحانات</button>
+            </div></section></div>`;
+        document.getElementById('exam-again').onclick = () => startExam(exam.id);
+        document.getElementById('exam-back').onclick = () => { state.exam = null; state.examDone = false; renderList(); };
+        window.scrollTo(0, 0);
+        return;
+    }
+    app.innerHTML = `<div class="wrap">
+        ${header(exam.title, `صفحة ${state.ei + 1} من ${total}`, exam.note)}
+        <img class="page-img" src="${esc(exam.pages[state.ei])}" alt="صفحة ${state.ei + 1} من ${esc(exam.title)}">
+        <div class="qz-actions">
+            ${state.ei > 0 ? '<button class="btn secondary" id="pg-prev">الصفحة اللي فاتت</button>' : ''}
+            <button class="btn" id="pg-next">${state.ei + 1 >= total ? 'خلصت الورقة' : 'الصفحة اللي بعدها'}</button>
+            <button class="btn secondary" id="pg-exit">خروج</button>
+        </div></div>`;
+    const prev = document.getElementById('pg-prev');
+    if (prev) prev.onclick = () => { state.ei -= 1; renderExam(); };
+    document.getElementById('pg-next').onclick = () => {
+        if (state.ei + 1 >= total) { state.examDone = true; } else { state.ei += 1; }
+        renderExam();
+    };
+    document.getElementById('pg-exit').onclick = () => { state.exam = null; state.examDone = false; renderList(); };
+    window.scrollTo(0, 0);
+}
+
 function renderExam() {
     const exam = exams.find((e) => e.id === state.exam);
+    if (exam.kind === 'pages') { renderPages(exam); return; }
     const total = exam.items.length;
     if (state.examDone) {
         const { scored, right } = examStats(exam);
